@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Owner Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell wide">
+    <section id="loginPanel" class="glass login-panel">
+      <div class="badge">OWNER ACCESS</div>
+      <h1>Sign in</h1>
+      <p class="lead">Only the Firebase owner account can read visitor locations.</p>
+
+      <form id="loginForm">
+        <label class="field">
+          <span>Username</span>
+          <input id="username" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary full" type="submit">Open dashboard</button>
+        <p id="loginError" class="error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" class="hidden">
+      <header class="glass dashboard-header">
+        <div>
+          <div class="badge">OWNER DASHBOARD</div>
+          <h1>Live visitors</h1>
+          <p id="updatedText" class="muted">Connecting…</p>
+        </div>
+        <div class="dashboard-actions">
+          <div class="counter">
+            <strong id="onlineCount">0</strong>
+            <span>online</span>
+          </div>
+          <button id="cleanButton" class="secondary" type="button">Clear stale</button>
+          <button id="logoutButton" class="secondary" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div id="dashboardError" class="error-box hidden"></div>
+      <div id="visitorGrid" class="visitor-grid"></div>
+      <div id="emptyState" class="glass empty-state hidden">
+        <h2>No active visitors</h2>
+        <p>Open the public page on another device and approve its location request.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="owner.js"></script>
+</body>
+</html>

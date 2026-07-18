@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>Live Visit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="glass hero">
+      <div class="badge">LIVE VISITOR CHECK-IN</div>
+      <h1>Welcome</h1>
+      <p class="lead">
+        This site asks for your location so the site owner can see who is currently visiting.
+        Your browser will always ask permission first.
+      </p>
+
+      <div class="privacy-note">
+        <strong>Before you continue</strong>
+        <span>Your approximate or precise coordinates, location accuracy, optional display name,
+          browser type, and last-active time are shared only after you approve the browser prompt.</span>
+      </div>
+
+      <label class="field">
+        <span>Display name <small>(optional)</small></span>
+        <input id="displayName" maxlength="40" autocomplete="nickname" placeholder="Anonymous visitor">
+      </label>
+
+      <div class="button-row">
+        <button id="shareButton" class="primary" type="button">Share my location</button>
+        <button id="stopButton" class="secondary hidden" type="button">Stop sharing</button>
+      </div>
+
+      <div id="statusCard" class="status-card" aria-live="polite">
+        <span id="statusDot" class="status-dot waiting"></span>
+        <div>
+          <strong id="statusTitle">Waiting for permission</strong>
+          <p id="statusText">Use the button above if the browser prompt does not appear automatically.</p>
+        </div>
+      </div>
+
+      <div id="locationCard" class="location-card hidden">
+        <div>
+          <span>Latitude</span>
+          <strong id="latitude">—</strong>
+        </div>
+        <div>
+          <span>Longitude</span>
+          <strong id="longitude">—</strong>
+        </div>
+        <div>
+          <span>Accuracy</span>
+          <strong id="accuracy">—</strong>
+        </div>
+      </div>
+
+      <p class="tiny">
+        You can stop sharing at any time. Closing the page also attempts to remove your live entry.
+        <a href="privacy.html">Privacy details</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="visitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_OWNER_UID_HERE";
+    }
+
+    function isOwnVisitor(visitorId) {
+      return request.auth != null
+        && request.auth.uid == visitorId
+        && request.auth.token.firebase.sign_in_provider == "anonymous";
+    }
+
+    function validVisitorData(visitorId) {
+      return request.resource.data.keys().hasOnly([
+          "visitorId",
+          "displayName",
+          "latitude",
+          "longitude",
+          "accuracy",
+          "browser",
+          "platform",
+          "language",
+          "userAgent",
+          "status",
+          "lastSeen",
+          "arrivedAt",
+          "sessionId"
+        ])
+        && request.resource.data.visitorId == visitorId
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 40
+        && request.resource.data.latitude is number
+        && request.resource.data.latitude >= -90
+        && request.resource.data.latitude <= 90
+        && request.resource.data.longitude is number
+        && request.resource.data.longitude >= -180
+        && request.resource.data.longitude <= 180
+        && request.resource.data.accuracy is number
+        && request.resource.data.accuracy >= 0
+        && request.resource.data.accuracy <= 100000
+        && request.resource.data.browser is string
+        && request.resource.data.browser.size() <= 100
+        && request.resource.data.platform is string
+        && request.resource.data.platform.size() <= 100
+        && request.resource.data.language is string
+        && request.resource.data.language.size() <= 50
+        && request.resource.data.userAgent is string
+        && request.resource.data.userAgent.size() <= 300
+        && request.resource.data.status == "online"
+        && request.resource.data.lastSeen is timestamp
+        && request.resource.data.arrivedAt is timestamp
+        && request.resource.data.sessionId is string
+        && request.resource.data.sessionId.size() <= 100;
+    }
+
+    match /visitors/{visitorId} {
+      allow create: if isOwnVisitor(visitorId)
+        && validVisitorData(visitorId);
+
+      allow update: if isOwnVisitor(visitorId)
+        && validVisitorData(visitorId)
+        && request.resource.data.visitorId == resource.data.visitorId
+        && request.resource.data.arrivedAt == resource.data.arrivedAt
+        && request.resource.data.sessionId == resource.data.sessionId;
+
+      allow delete: if isOwnVisitor(visitorId) || isOwner();
+      allow read: if isOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
